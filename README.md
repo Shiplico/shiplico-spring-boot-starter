@@ -52,6 +52,23 @@ class OrderSender {
 
 The [SDK](https://github.com/Shiplico/shiplico-sdk-java) describes each call. To change the client, declare your own bean `ShiplicoClient`.
 
+### Pickup points
+
+When the buyer chose a service with a pickup point, your page can show the points near their address. The weight is in grams.
+
+```java
+@GetMapping("/pickup-points")
+List<PickupPoint> pickupPoints(@RequestParam String postalCode) {
+    return shiplico.pickupPoints().list(Map.of(
+            "deliveryMode", "Pickup point",
+            "country", "FR",
+            "postalCode", postalCode,
+            "weight", 1600));
+}
+```
+
+Save the choice of the buyer, then send its `id` and its `network` in the fields `pickupPoint` and `pickupNetwork` of the order. The delivery mode is the one of your shop. A delivery rule in Shiplico must link it to a service with a pickup point.
+
 ## Webhooks
 
 1. In Shiplico, open **Webhooks** and add the address `https://<your application>/shiplico/webhook`. Copy the secret into the settings. The route exists only with a secret:
