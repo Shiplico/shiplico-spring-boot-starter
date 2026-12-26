@@ -18,4 +18,15 @@ class ShiplicoAutoConfigurationTest {
         runner.withPropertyValues("shiplico.api-key=shiplico_test", "shiplico.locale=fr")
                 .run(context -> assertThat(context).hasSingleBean(ShiplicoClient.class));
     }
+
+    @Test
+    void theApplicationCanGiveItsOwnClient() {
+        ShiplicoClient client = ShiplicoClient.builder("other").build();
+
+        new ApplicationContextRunner()
+                .withConfiguration(CONFIGURATION)
+                .withBean(ShiplicoClient.class, () -> client)
+                .withPropertyValues("shiplico.api-key=shiplico_test")
+                .run(context -> assertThat(context.getBean(ShiplicoClient.class)).isSameAs(client));
+    }
 }
