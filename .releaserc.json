@@ -1,0 +1,41 @@
+{
+  "branches": [
+    "stable"
+  ],
+  "preset": "conventionalcommits",
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/changelog",
+      {
+        "changelogTitle": "# Changelog"
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "sed -i '0,/<version>/s/<version>.*</<version>${nextRelease.version}</' pom.xml && sed -i 's/<version>.*</<version>${nextRelease.version}</; s/shiplico-spring-boot-starter:[0-9.]*/shiplico-spring-boot-starter:${nextRelease.version}/' README.md",
+        "successCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\""
+      }
+    ],
+    [
+      "@semantic-release/git",
+      {
+        "assets": [
+          "CHANGELOG.md",
+          "README.md",
+          "pom.xml"
+        ],
+        "message": "chore(release): ${nextRelease.version}"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "successComment": false,
+        "failComment": false
+      }
+    ]
+  ]
+}
