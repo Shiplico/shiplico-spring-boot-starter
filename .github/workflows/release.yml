@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    branches: [stable]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - id: release
+        run: >
+          npx --yes
+          --package semantic-release@26
+          --package @semantic-release/changelog@8
+          --package @semantic-release/exec@8
+          --package @semantic-release/git@12
+          --package conventional-changelog-conventionalcommits@10
+          semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: release
+    if: needs.release.outputs.version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.release.outputs.version }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+      - run: mvn --batch-mode --no-transfer-progress --activate-profiles release deploy
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
