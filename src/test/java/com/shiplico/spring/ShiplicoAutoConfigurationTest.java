@@ -6,6 +6,7 @@ import com.shiplico.ShiplicoClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.boot.test.context.runner.WebApplicationContextRunner;
 
 class ShiplicoAutoConfigurationTest {
     private static final AutoConfigurations CONFIGURATION = AutoConfigurations.of(ShiplicoAutoConfiguration.class);
@@ -28,5 +29,14 @@ class ShiplicoAutoConfigurationTest {
                 .withBean(ShiplicoClient.class, () -> client)
                 .withPropertyValues("shiplico.api-key=shiplico_test")
                 .run(context -> assertThat(context.getBean(ShiplicoClient.class)).isSameAs(client));
+    }
+
+    @Test
+    void theRouteNeedsASecret() {
+        WebApplicationContextRunner runner = new WebApplicationContextRunner().withConfiguration(CONFIGURATION);
+
+        runner.run(context -> assertThat(context).doesNotHaveBean(ShiplicoWebhookController.class));
+        runner.withPropertyValues("shiplico.webhook.secret=whsec_c2VjcmV0")
+                .run(context -> assertThat(context).hasSingleBean(ShiplicoWebhookController.class));
     }
 }
