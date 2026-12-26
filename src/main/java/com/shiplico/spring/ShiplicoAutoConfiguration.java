@@ -2,6 +2,7 @@ package com.shiplico.spring;
 
 import com.shiplico.ShiplicoClient;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -29,6 +30,13 @@ public class ShiplicoAutoConfiguration {
         }
 
         return builder.build();
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    @ConditionalOnBean(ShiplicoClient.class)
+    DeliveryModes shiplicoDeliveryModes(ShiplicoClient client) {
+        return new DeliveryModes(client);
     }
 
     @Configuration(proxyBeanMethods = false)
