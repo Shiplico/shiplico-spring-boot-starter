@@ -63,6 +63,12 @@ class ShiplicoWebhookTest {
         assertThat(listener.calls).containsExactly("6A123");
     }
 
+    @Test
+    void aBadSignatureIsRefused() throws Exception {
+        assertThat(receive("msg_4", "whsec_c2VjcmV0")).isEqualTo(401);
+        assertThat(listener.calls).isEmpty();
+    }
+
     private int receive(String id, String secret) throws Exception {
         String body =
                 "{\"type\":\"label.created\",\"timestamp\":\"2026-12-25T09:30:00+00:00\",\"data\":{\"trackingNumber\":\"6A123\"}}";
