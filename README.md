@@ -52,3 +52,32 @@ class OrderSender {
 
 The [SDK](https://github.com/Shiplico/shiplico-sdk-java) describes each call. To change the client, declare your own bean `ShiplicoClient`.
 
+## Webhooks
+
+1. In Shiplico, open **Webhooks** and add the address `https://<your application>/shiplico/webhook`. Copy the secret into the settings. The route exists only with a secret:
+
+    ```properties
+    shiplico.webhook.secret=${SHIPLICO_WEBHOOK_SECRET}
+    ```
+
+2. If your application uses Spring Security, allow the route without a session and without a CSRF token. The signature protects it.
+
+3. Listen to the event:
+
+    ```java
+    @EventListener(condition = "#event.type == 'label.created'")
+    void onLabelCreated(WebhookEvent event) {
+        // event.data().path("trackingNumber").asText()
+    }
+    ```
+
+The condition needs the compiler option `-parameters`, which the Maven parent and the Gradle plugin of Spring Boot set.
+
+The types are `label.created`, `label.refused`, `label.cancelled`, `return.created`, `batch.completed` and `ping`.
+
+Shiplico waits 5 seconds for the answer, so put long work in a queue. When a listener fails, the answer is an error and Shiplico sends the message again, for almost six hours. After a success, a repeat of the message is ignored for one day. A listener with `@Async` hides its errors, so Shiplico does not send the message again.
+
+The memory of the process keeps the messages by default. If your application has several servers, declare a bean `WebhookStore` that they share.
+
+When `simulated` is `true` in the data, the label is a specimen: do not send its number to the buyer.
+
