@@ -7,3 +7,9 @@ This starter gives the client of the [Shiplico Java SDK](https://github.com/Ship
 
 The API cannot create a label: a person confirms each batch in Shiplico.
 
+## Requirements
+
+- Spring Boot 4.2 or later
+- Java 17 or later
+- A Shiplico plan that includes the API: Pro, Business or Scale
+
