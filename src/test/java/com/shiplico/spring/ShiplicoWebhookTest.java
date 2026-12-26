@@ -53,6 +53,16 @@ class ShiplicoWebhookTest {
         assertThat(listener.calls).hasSize(2);
     }
 
+    @Test
+    void aMessageComesBackAfterAFailure() throws Exception {
+        listener.fails = true;
+        assertThat(receive("msg_3", SECRET)).isEqualTo(500);
+
+        listener.fails = false;
+        assertThat(receive("msg_3", SECRET)).isEqualTo(204);
+        assertThat(listener.calls).containsExactly("6A123");
+    }
+
     private int receive(String id, String secret) throws Exception {
         String body =
                 "{\"type\":\"label.created\",\"timestamp\":\"2026-12-25T09:30:00+00:00\",\"data\":{\"trackingNumber\":\"6A123\"}}";
