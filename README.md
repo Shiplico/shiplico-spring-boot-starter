@@ -81,3 +81,14 @@ The memory of the process keeps the messages by default. If your application has
 
 When `simulated` is `true` in the data, the label is a specimen: do not send its number to the buyer.
 
+## Settings
+
+| Setting | Content |
+| --- | --- |
+| `shiplico.api-key` | The API key of the shop |
+| `shiplico.locale` | The language of the problems of an order: `en` or `fr` |
+| `shiplico.max-retries` | The number of new attempts after a failure. The default is 2 |
+| `shiplico.timeout` | The time to wait for an answer. The default is `30s` |
+| `shiplico.webhook.secret` | The secret of the webhook address |
+| `shiplico.webhook.path` | The path of the route. The default is `/shiplico/webhook` |
+
