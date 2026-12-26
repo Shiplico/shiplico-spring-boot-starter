@@ -37,3 +37,18 @@ Create a key under **API keys** in Shiplico. Keep it on your server: it opens th
 shiplico.api-key=${SHIPLICO_KEY}
 ```
 
+## Calls to the API
+
+```java
+@Service
+class OrderSender {
+    private final ShiplicoClient shiplico;
+
+    OrderSender(ShiplicoClient shiplico) {
+        this.shiplico = shiplico;
+    }
+}
+```
+
+The [SDK](https://github.com/Shiplico/shiplico-sdk-java) describes each call. To change the client, declare your own bean `ShiplicoClient`.
+
