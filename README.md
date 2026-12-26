@@ -110,3 +110,6 @@ git push
 
 GitHub runs the tests, chooses the number from the commits, writes the changelog and creates the release. It also publishes the starter on Maven Central.
 
+## License
+
+The starter is available under the [MIT License](LICENSE).
