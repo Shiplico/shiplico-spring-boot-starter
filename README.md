@@ -13,3 +13,27 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 - Java 17 or later
 - A Shiplico plan that includes the API: Pro, Business or Scale
 
+## Installation
+
+With Maven:
+
+```xml
+<dependency>
+    <groupId>com.shiplico</groupId>
+    <artifactId>shiplico-spring-boot-starter</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+With Gradle:
+
+```kotlin
+implementation("com.shiplico:shiplico-spring-boot-starter:0.1.0")
+```
+
+Create a key under **API keys** in Shiplico. Keep it on your server: it opens the whole shop. Then add it to `application.properties`:
+
+```properties
+shiplico.api-key=${SHIPLICO_KEY}
+```
+
