@@ -130,8 +130,6 @@ Shiplico waits 5 seconds for the answer, so put long work in a queue. When a lis
 
 The memory of the process keeps the messages by default. If your application has several servers, declare a bean `WebhookStore` that they share.
 
-When `simulated` is `true` in the data, the label is a specimen: do not send its number to the buyer.
-
 ## Settings
 
 | Setting | Content |
