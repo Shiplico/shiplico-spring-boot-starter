@@ -22,7 +22,6 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-          cache: maven
       # A push on stable tests with the published SDK, like an application does.
       - if: github.ref != 'refs/heads/stable'
         uses: actions/checkout@v4
